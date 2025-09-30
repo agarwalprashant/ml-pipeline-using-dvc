@@ -1,6 +1,8 @@
 stages:
   data_ingestion:
     cmd: python src/data_ingestion.py
+    params:
+    - data_ingestion.test_size
     deps:
     - src/data_ingestion.py
     outs:
@@ -15,13 +17,18 @@ stages:
     - data/processed
   feature_engineering:
     cmd: python src/feature_engineering.py
+    params:
+    - feature_engineering.max_features
     deps:
     - data/processed
     - src/feature_engineering.py
     outs:
     - data/features
-  mdoel_building:
+  model_building:
     cmd: python src/model_building.py
+    params:
+    - model_building.n_estimators
+    - model_building.learning_rate
     deps:
     - data/features
     - src/model_building.py
