@@ -1,0 +1,23 @@
+How to build machine learning pipelines using DVC
+
+Other tools in this area are MLflow and Kubeflow
+
+This is part of ML model building. - model building has 3 parts ml pipelines,versioning and experiment tracking
+
+data ingestion
+data preprocessing/data transformation
+feature engineering
+model building
+model evaluation
+
+Advantages of Yaml
+TODO
+
+
+dvc stage add -n data_ingestion -d src/data_ingestion.py -o 
+data/raw python src/data_ingestion.py
+
+
+reproduce the pipelines
+dvc repro
+dvc dag
